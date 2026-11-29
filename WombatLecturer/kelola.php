@@ -285,9 +285,30 @@ body{background:#f1f5f9;min-height:100vh;display:flex;flex-direction:column}
 .edit-btn.disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
 .edit-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3)}
 
-.hapus-mk{border:none;border-radius:10px;padding:10px;font-size:15px;font-weight:700;cursor:pointer; margin-top:5px}
-.hapus-mk{background:red;color:#fff;box-shadow:0 4px 14px rgba(255, 255, 255, 0.3)}
-.hapus-mk.disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
+/* Fitur Hapus Mata Kuliah */
+.hapus-mk {
+    border: none;              /* Menghilangkan garis tepi tombol */
+    border-radius: 10px;       /* Membuat sudut tombol melengkung */
+    padding: 10px;             /* Memberikan jarak antara teks dan tepi tombol */
+    font-size: 15px;           /* Mengatur ukuran teks tombol */
+    font-weight: 700;          /* Membuat teks tombol menjadi tebal */
+    cursor: pointer;           /* Mengubah kursor menjadi pointer saat diarahkan ke tombol */
+    margin-top: 4px;           /* Memberikan jarak atas tombol */
+}
+
+/* Tampilan tombol hapus dalam kondisi aktif */
+.hapus-mk {
+    background: red;           /* Memberikan warna latar belakang merah */
+    color: #fff;               /* Mengatur warna teks menjadi putih */
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.3); /* Memberikan efek bayangan pada tombol */
+}
+
+/* Tampilan tombol hapus dalam kondisi disabled (tidak aktif) */
+.hapus-mk.disabled {
+    background: #e2e8f0;       /* Mengubah latar belakang menjadi abu-abu muda */
+    color: #94a3b8;            /* Mengubah warna teks menjadi abu-abu */
+    cursor: not-allowed;       /* Menampilkan tanda bahwa tombol tidak dapat diklik */
+}
 
 .course-name{font-size:17px;font-weight:700;color:#0f172a;margin-bottom:7px;line-height:1.3}
 .course-meta{display:flex;gap:16px;font-size:14px;color:#64748b}
