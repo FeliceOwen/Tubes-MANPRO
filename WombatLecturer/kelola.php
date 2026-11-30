@@ -285,7 +285,7 @@ body{background:#f1f5f9;min-height:100vh;display:flex;flex-direction:column}
 .edit-btn.disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
 .edit-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3)}
 
-/* Fitur Hapus Mata Kuliah */
+/* Fitur Hapus Mata Kuliah untuk Dosen*/
 .hapus-mk {
     border: none;              /* Menghilangkan garis tepi tombol */
     border-radius: 10px;       /* Membuat sudut tombol melengkung */
