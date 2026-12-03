@@ -1,7 +1,9 @@
 <?php
 session_start(); //untuk memulai session user
 if (!isset($_SESSION["id_user"])) { header("Location: ../index.php"); exit; } //untuk cek apakah session punya id user, kalau ga ada balik ke halaman login dan hentikan program
-require_once "../Koneksi.php"; //untuk menyambungkan ke koneksi database
+require_once "../Koneksi.php";
+require_once "../auth.php";
+require_role("mahasiswa"); // RBAC //untuk menyambungkan ke koneksi database
 
 $npm   = $_SESSION["id_user"];
 $periode = $_GET["periode"] ?? ($_SESSION["periode"] ?? "1");

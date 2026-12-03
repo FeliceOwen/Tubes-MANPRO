@@ -5,6 +5,8 @@ if (!isset($_SESSION["id_user"])) {
     exit;
 }
 require_once "../Koneksi.php";
+require_once "../auth.php";
+require_role("dosen"); // RBAC
 
 $nid = $_SESSION['id_user'];
 

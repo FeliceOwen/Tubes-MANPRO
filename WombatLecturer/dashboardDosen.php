@@ -6,6 +6,8 @@ if (!isset($_SESSION["id_user"])) {
     exit;
 }
 require_once "../Koneksi.php";
+require_once "../auth.php";
+require_role("dosen"); // RBAC
 
 $nama = $_SESSION["nama"];
 $role = $_SESSION["role"];
@@ -31,11 +33,6 @@ if($periode==1) {
     $periode_text = "Genap";
 }
 
-//kalau bukan dosen, pindahkan ke mahasiswa
-if ($role != "dosen") {
-    header("Location: ../CampusFlow/dashboard.php");
-    exit;
-}
 
 
 //jadwa keseluruhan semester ini, untuk semua dosen dan semua mata kuliah
