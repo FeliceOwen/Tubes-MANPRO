@@ -1,8 +1,10 @@
 <?php
 session_start();
 if (!isset($_SESSION["id_user"]) || !isset($_SESSION['frs_result'])) {
-    header("Location: dashboard.php"); exit;
+    header("Location: dashboardMahasiswa.php"); exit;
 }
+require_once "../auth.php";
+require_role("mahasiswa"); // RBAC
 $result   = $_SESSION['frs_result'];
 $courses  = $result['courses'];
 $totalSKS = array_sum(array_column($courses, 'SKS'));

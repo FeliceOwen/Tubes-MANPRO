@@ -5,6 +5,8 @@ if (!isset($_SESSION["id_user"])) {//kalo belom ada id, berarti user belom login
     exit;
 }
 require_once "../Koneksi.php";
+require_once "../auth.php";
+require_role("mahasiswa"); // RBAC
 //mengambil data dari halaman login (session)
 $nama  = $_SESSION["nama"];
 $role  = $_SESSION["role"];

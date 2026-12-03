@@ -8,17 +8,14 @@ if (!isset($_SESSION["id_user"])) {
 }
 
 require_once "../Koneksi.php";
+require_once "../auth.php";
+require_role("dosen"); // RBAC
 
 // ambil data session
 $nama = $_SESSION["nama"];
 $role = $_SESSION["role"];
 $nid  = $_SESSION["id_user"];
 
-// keamanan: hanya dosen yang boleh akses
-if ($role != "dosen") {
-    header("Location: dashboard.php");
-    exit;
-}
 
 // semester aktif
 $periode = $_GET["periode"] ?? ($_SESSION["periode"] ?? "1");
