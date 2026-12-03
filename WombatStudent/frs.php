@@ -85,11 +85,23 @@ $stmt = $conn->prepare("
     FROM Jadwal j
     JOIN MataKuliah mk ON j.Id_MK = mk.Id_MK
     JOIN Dosen d ON j.NID = d.NID
-    WHERE j.Id_Sem = ?
+    WHERE j.Id_Sem = ? AND mk.Status_Aktif = 1
     ORDER BY mk.Nama
 ");
 $stmt->execute([$id_sem]);
-$courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$rawCourses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Group by Id_MK supaya 1 matkul = 1 card meskipun punya banyak jadwal
+$courses = [];
+foreach ($rawCourses as $row) {
+    $id = $row['Id_MK'];
+    if (!isset($courses[$id])) {
+        $courses[$id] = $row;
+        $courses[$id]['jadwal'] = [];
+    }
+    $courses[$id]['jadwal'][] = $row['Hari'] . ', ' . fmtTime($row['Jam_Mulai']);
+}
+$courses = array_values($courses);
 
 //ambil mata kuliah yang sudah diambil di enroll
 $stmt = $conn->prepare("SELECT Id_MK FROM Enroll WHERE NPM = ? AND Id_Sem = ?");
@@ -428,9 +440,9 @@ body{
 
     <!-- menu navigasi -->
     <nav class="nav-links">
-        <a href="dashboard.php">Beranda</a>
-        <a href="jadwal.php">Jadwal</a>
-        <a href="history.php">Riwayat</a>
+        <a href="dashboardMahasiswa.php">Beranda</a>
+        <a href="jadwalMahasiswa.php">Jadwal</a>
+        <a href="historyFRS.php">Riwayat</a>
     </nav>
 
 </div>
@@ -447,8 +459,8 @@ body{
         <div class="page-sub">Semester <?= htmlspecialchars($semLabel) ?></div>
 
         <!-- error message kalau gagal simpan -->
-        <?php if ($msg === 'error'): ?>
-            <div class="error-msg">Gagal menyimpan FRS, coba lagi.</div>
+        <?php if (str_starts_with($msg, 'error')): ?>
+            <div class="error-msg"><?= htmlspecialchars($msg) ?></div>
         <?php endif; ?>
 
         <!-- form FRS: semua checkbox matkul ada di sini -->
@@ -502,7 +514,7 @@ body{
                                         <polyline points="12 6 12 12 16 14"/>
                                     </svg>
                                 </span>
-                                <?= htmlspecialchars($c['Hari']) ?>, <?= fmtTime($c['Jam_Mulai']) ?>
+                                <?= htmlspecialchars(implode(' | ', $c['jadwal'])) ?>
                             </span>
                         </div>
 
